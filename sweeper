@@ -1,0 +1,21 @@
+#!/bin/bash
+clear
+echo -e "\e[1;33m##########################################"
+echo -e "#       SWEEPER ID-SCANNER (PRO)         #"
+echo -e "##########################################\e[0m"
+echo ""
+
+# Demander le réseau
+echo -n "Base reseau (ex: 192.168.11) : "
+read reseau
+
+echo -e "\n\e[1;34m[*] Recherche des marques et modeles sur $reseau.0/24...\e[0m"
+echo "--------------------------------------------------------"
+
+# Scan intelligent : -sV cherche les versions, -F scanne vite
+# On cherche les lignes avec l'IP, la marque (MAC) ou l'OS
+nmap -sV -F "$reseau.0/24" | grep -E "Nmap scan report|MAC Address|Service Info"
+
+echo "--------------------------------------------------------"
+echo -e "\e[1;32m[+] Scan d'identite termine.\e[0m"
+
